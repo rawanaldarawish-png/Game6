@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Abacus Melody | معزوفة المعداد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg1: #eef2ff;
+      --bg2: #fce7f3;
+      --bg3: #e0f2fe;
+      --card: rgba(255, 255, 255, 0.95);
+      --text: #251d4d;
+      --soft: #645d88;
+      --purple: #7c3aed;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Tajawal', 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 10px 25px rgba(37, 29, 77, 0.08);
+    }
+
+    .brand { font-weight: 900; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill-btn {
+      border: 2px solid #fff;
+      background: #f5f3ff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: #a7f3d0; color: #065f46; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 30px rgba(37, 29, 77, 0.09);
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .song-pill {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .progress-pill {
+      background: #ede9fe;
+      border: 2px solid #a78bfa;
+      color: #4c1d95;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    /* Abacus */
+    .abacus-wrap {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      border: 4px solid #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .abacus-hint {
+      color: #e0e7ff;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .abacus-frame {
+      width: 100%;
+      max-width: 340px;
+      direction: ltr;
+      background: #2b1d14;
+      border: 5px solid #d97706;
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-around;
+      gap: 24px;
+    }
+
+    .rod-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      width: 96px;
+    }
+
+    .rod-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: #b45309;
+      border-radius: 999px;
+      z-index: 0;
+    }
+
+    .rod-label {
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      z-index: 1;
+    }
+
+    .upper-zone {
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .reckoning-bar {
+      width: 100%;
+      height: 8px;
+      background: #fbbf24;
+      border-radius: 999px;
+      margin: 6px 0 10px;
+      z-index: 2;
+    }
+
+    .lower-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .bead {
+      width: 48px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    /* Inactive (dimmed) beads */
+    .bead.off {
+      background: #64748b;
+      opacity: 0.35;
+      box-shadow: none;
+    }
+
+    /* Active (lit) beads */
+    .bead.upper.on {
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      opacity: 1;
+      border-color: #ffffff;
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.9);
+      transform: translateY(16px);
+    }
+
+    .bead.lower.on {
+      background: linear-gradient(180deg, #6ee7b7, #10b981);
+      opacity: 1;
+      border-color: #ffffff;
+      box-shadow: 0 0 12px rgba(110, 231, 183, 0.85);
+    }
+    .bead.lower.on.first-lower { transform: translateY(-7px); }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .opt-btn {
+      border: 3px solid #fff;
+      border-radius: var(--radius-md);
+      padding: 16px 10px;
+      font-family: 'Fredoka', 'Tajawal', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--text);
+      background: linear-gradient(145deg, #ffffff, #ede9fe);
+      box-shadow: 0 5px 0 #c4b5fd;
+    }
+    .opt-btn.correct { background: linear-gradient(145deg, #bbf7d0, #4ade80); box-shadow: 0 5px 0 #16a34a; color: #064e3b; }
+    .opt-btn.wrong { background: linear-gradient(145deg, #fecdd3, #fb7185); box-shadow: 0 5px 0 #e11d48; color: #881337; }
+    .opt-btn:disabled { cursor: default; }
+
+    .feedback {
+      min-height: 28px;
+      text-align: center;
+      font-weight: 900;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    /* Melody strip */
+    .strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      border: 2px dashed #cbd5e1;
+    }
+
+    .note-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #64748b;
+    }
+    .note-chip.done { background: #ddd6fe; color: #4c1d95; }
+    .note-chip.playing { background: #fde047; color: #78350f; transform: scale(1.12); }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cta-btn {
+      border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.12);
+    }
+    .cta-btn.gold { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #78350f; }
+    .cta-btn.primary { background: linear-gradient(135deg, #a7f3d0, #34d399); color: #064e3b; }
+
+    /* Finish panel */
+    .finish-panel {
+      display: none;
+      text-align: center;
+      padding: 26px 14px;
+    }
+    .finish-panel.show { display: block; }
+    .finish-panel h2 { font-size: 2rem; color: #4c1d95; margin: 10px 0; }
+    .song-name-badge {
+      display: inline-block;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="top-bar">
+      <div class="brand">🎹 <span id="brandTitle">معزوفة المعداد</span></div>
+      <div class="actions">
+        <button class="pill-btn active" id="soundBtn" onclick="toggleSound()">🔊 الصوت يعمل</button>
+        <button class="pill-btn" id="langBtn" onclick="toggleLang()">English</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="playArea">
+        <div class="header-row">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <div class="song-pill" id="songTitlePill">🎵 اختر اللحن</div>
+            <select id="songSelect" class="pill-btn" onchange="selectSongByIndex(this.value)" aria-label="Choose song"></select>
+          </div>
+          <div class="progress-pill" id="progressPill">1 / 12</div>
+        </div>
+
+        <div class="abacus-wrap">
+          <div class="abacus-hint" id="abacusHint">اقرأ الخرزات المضيئة فقط واختر الرقم الصحيح</div>
+          <div class="abacus-frame">
+            <div class="rod-col" id="tensCol">
+              <div class="rod-line"></div>
+              <div class="rod-label" id="tensLabel">عشرات</div>
+              <div class="upper-zone"><div class="bead upper off" id="tUpper"></div></div>
+              <div class="reckoning-bar"></div>
+              <div class="lower-zone">
+                <div class="bead lower off" id="tL1"></div>
+                <div class="bead lower off" id="tL2"></div>
+                <div class="bead lower off" id="tL3"></div>
+                <div class="bead lower off" id="tL4"></div>
+              </div>
+            </div>
+
+            <div class="rod-col" id="onesCol">
+              <div class="rod-line"></div>
+              <div class="rod-label" id="onesLabel">آحاد</div>
+              <div class="upper-zone"><div class="bead upper off" id="oUpper"></div></div>
+              <div class="reckoning-bar"></div>
+              <div class="lower-zone">
+                <div class="bead lower off" id="oL1"></div>
+                <div class="bead lower off" id="oL2"></div>
+                <div class="bead lower off" id="oL3"></div>
+                <div class="bead lower off" id="oL4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="strip" id="notesStrip"></div>
+
+        <div class="controls-row">
+          <button class="pill-btn" id="speakNumBtn" onclick="speakCurrentNumber()">🔊 نطق الرقم</button>
+          <button class="pill-btn" id="newSongBtn" onclick="startNewSong()">🔄 لحن آخر</button>
+        </div>
+      </div>
+
+      <div class="finish-panel" id="finishPanel">
+        <div style="font-size:3rem;">🎉🎹🎶</div>
+        <h2 id="finishTitle">انتهاء العزف!</h2>
+        <div class="song-name-badge" id="songNameBadge">Twinkle Twinkle</div>
+        <div class="song-name-badge" id="scoreBadge" style="background:#ede9fe; border-color:#8b5cf6; color:#4c1d95; margin-inline-start:6px;">⭐ 0 / 0</div>
+        <div class="controls-row">
+          <button class="cta-btn gold" id="listenBtn" onclick="playFullSong()">🎧 اسمع المعزوفة</button>
+          <button class="pill-btn" id="stopBtn" onclick="stopFullSong()" style="display:none;">⏹️ إيقاف</button>
+          <button class="cta-btn primary" id="againBtn" onclick="startNewSong()">🔄 لحن آخر</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SONGS = [
+      {
+        nameAr: 'توينكل توينكل (نجمتي الصغيرة)',
+        nameEn: 'Twinkle Twinkle Little Star',
+        notes: [1, 1, 5, 5, 6, 6, 5, 14, 14, 13, 13, 12, 12, 11, 5, 5, 14, 14, 13, 13, 12, 5, 5, 14, 14, 13, 13, 12]
+      },
+      {
+        nameAr: 'عيد ميلاد سعيد',
+        nameEn: 'Happy Birthday',
+        notes: [1, 1, 2, 1, 4, 3, 1, 1, 2, 1, 5, 4, 1, 1, 15, 13, 14, 13, 12, 16, 16, 15, 13, 14, 13]
+      },
+      {
+        nameAr: 'جسر لندن يسقط',
+        nameEn: 'London Bridge',
+        notes: [5, 6, 5, 4, 3, 4, 5, 12, 13, 14, 13, 14, 15, 5, 6, 5, 4, 3, 4, 5, 12, 5, 3, 1]
+      },
+      {
+        nameAr: 'جرس الجليد (Jingle Bells)',
+        nameEn: 'Jingle Bells',
+        notes: [3, 3, 3, 3, 3, 3, 3, 5, 1, 2, 3, 4, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 3, 2, 5]
+      },
+      {
+        nameAr: 'قاربك الصغير',
+        nameEn: 'Row Your Boat',
+        notes: [1, 1, 1, 2, 3, 3, 2, 3, 4, 5, 15, 15, 15, 13, 13, 13, 11, 11, 11, 5, 5, 5, 3, 2, 1]
+      },
+      {
+        nameAr: 'بيبي شارك',
+        nameEn: 'Baby Shark',
+        notes: [1, 2, 5, 5, 5, 5, 5, 5, 5, 1, 2, 5, 5, 5, 5, 5, 5, 5, 12, 13, 15, 15, 15, 14]
+      },
+      {
+        nameAr: 'ماكدونالد لديه مزرعة',
+        nameEn: 'Old MacDonald',
+        notes: [1, 1, 1, 16, 15, 15, 14, 11, 11, 12, 15, 14, 11, 5, 5, 1, 1, 5, 5, 1, 1, 15, 15, 14, 11]
+      },
+      {
+        nameAr: 'رأسك وأكتافك',
+        nameEn: 'Head Shoulders Knees',
+        notes: [5, 3, 1, 3, 5, 5, 3, 1, 3, 5, 15, 13, 11, 14, 12, 15, 13, 11, 14, 12, 15]
+      }
+    ];
+
+    const SCALE = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+
+    const I18N = {
+      ar: {
+        brand: 'معزوفة المعداد',
+        soundOn: '🔊 الصوت يعمل',
+        soundOff: '🔇 الصوت مكتوم',
+        langBtn: 'English',
+        mysterySong: '🎵 اختر اللحن:',
+        hint: 'اقرأ الخرزات المضيئة فقط واختر الرقم الصحيح',
+        tens: 'عشرات',
+        ones: 'آحاد',
+        newSong: '🔄 لحن آخر',
+        finishTitle: 'انتهاء العزف!',
+        listenBtn: '🎧 اسمع المعزوفة',
+        stopBtn: '⏹️ إيقاف',
+        speakNumBtn: '🔊 نطق الرقم',
+        againBtn: '🔄 لحن آخر',
+        ok: 'ممتاز! أضفنا نغمة جديدة 🎶',
+        wrong: 'الإجابة الصحيحة هي '
+      },
+      en: {
+        brand: 'Abacus Melody',
+        soundOn: '🔊 Sound ON',
+        soundOff: '🔇 Sound OFF',
+        langBtn: 'عربي',
+        mysterySong: '🎵 Choose Song:',
+        hint: 'Read only the glowing beads and pick the right number',
+        tens: 'Tens',
+        ones: 'Ones',
+        newSong: '🔄 Another Song',
+        finishTitle: 'Performance Finished!',
+        listenBtn: '🎧 Listen to Melody',
+        stopBtn: '⏹️ Stop',
+        speakNumBtn: '🔊 Speak Number',
+        againBtn: '🔄 Another Song',
+        ok: 'Awesome! Note added 🎶',
+        wrong: 'Correct answer is '
+      }
+    };
+
+    let lang = 'ar';
+    let soundOn = true;
+    let audioCtx = null;
+    let queue = [];
+    let currentSong = null;
+    let currentSongIdx = 0;
+    let stepIndex = 0;
+    let correctCount = 0;
+    let locked = false;
+    let songTimers = [];
+    let isPlayingSong = false;
+
+    function getAudio() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playNote(num, duration = 0.35, rich = false) {
+      if (!soundOn) return;
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const freq = SCALE[(Math.max(1, num) - 1) % SCALE.length];
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(rich ? 0.24 : 0.2, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.04);
+
+        if (rich) {
+          const harm = ctx.createOscillator();
+          const hGain = ctx.createGain();
+          harm.type = 'sine';
+          harm.frequency.setValueAtTime(freq * 1.5, now);
+          hGain.gain.setValueAtTime(0.001, now);
+          hGain.gain.linearRampToValueAtTime(0.06, now + 0.03);
+          hGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.9);
+          harm.connect(hGain);
+          hGain.connect(ctx.destination);
+          harm.start(now);
+          harm.stop(now + duration + 0.04);
+        }
+      } catch (e) {}
+    }
+
+    function clearSongTimers() {
+      songTimers.forEach(id => clearTimeout(id));
+      songTimers = [];
+      isPlayingSong = false;
+      const stopBtn = document.getElementById('stopBtn');
+      if (stopBtn) stopBtn.style.display = 'none';
+      document.querySelectorAll('.note-chip').forEach(c => c.classList.remove('playing'));
+    }
+
+    function stopFullSong() {
+      clearSongTimers();
+    }
+
+    function speakCurrentNumber() {
+      if (!currentSong || stepIndex >= currentSong.notes.length) return;
+      const num = currentSong.notes[stepIndex];
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(num));
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function pickNextSong() {
+      if (queue.length === 0) {
+        queue = SONGS.map((_, i) => i).sort(() => Math.random() - 0.5);
+      }
+      const idx = queue.shift();
+      return { song: SONGS[idx], idx };
+    }
+
+    function populateSongSelect() {
+      const sel = document.getElementById('songSelect');
+      if (!sel) return;
+      sel.innerHTML = '';
+      SONGS.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = lang === 'ar' ? s.nameAr : s.nameEn;
+        if (idx === currentSongIdx) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function setRod(prefix, digit) {
+      const d = Math.max(0, Math.min(9, Number(digit) || 0));
+      const upperOn = d >= 5;
+      const lowerCount = d % 5;
+
+      const upperEl = document.getElementById(prefix + 'Upper');
+      if (upperEl) {
+        upperEl.className = 'bead upper ' + (upperOn ? 'on' : 'off');
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(prefix + 'L' + i);
+        if (!el) continue;
+        const isOn = i <= lowerCount;
+        el.className = 'bead lower ' + (isOn ? 'on' : 'off') + (isOn && i === 1 ? ' first-lower' : '');
+      }
+    }
+
+    function renderAbacus(num) {
+      const tens = Math.floor(num / 10);
+      const ones = num % 10;
+      setRod('t', tens);
+      setRod('o', ones);
+    }
+
+    function renderStrip() {
+      const strip = document.getElementById('notesStrip');
+      if (!strip || !currentSong) return;
+      strip.innerHTML = '';
+      currentSong.notes.forEach((n, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'note-chip' + (idx < stepIndex ? ' done' : '');
+        chip.id = 'noteChip_' + idx;
+        chip.textContent = idx < stepIndex ? `♪ ${n}` : '•';
+        strip.appendChild(chip);
+      });
+    }
+
+    function buildOptions(answer) {
+      const pool = new Set([answer]);
+      const deltas = [-2, -1, 1, 2, 10, -10, 3, -3];
+      while (pool.size < 3) {
+        const d = deltas[Math.floor(Math.random() * deltas.length)];
+        const cand = answer + d;
+        if (cand >= 1 && cand <= 19) pool.add(cand);
+      }
+      return Array.from(pool).sort(() => Math.random() - 0.5);
+    }
+
+    function showStep() {
+      locked = false;
+      if (!currentSong) return;
+      if (stepIndex >= currentSong.notes.length) {
+        showFinish();
+        return;
+      }
+
+      const target = currentSong.notes[stepIndex];
+      document.getElementById('progressPill').textContent = `${stepIndex + 1} / ${currentSong.notes.length}`;
+      document.getElementById('feedback').textContent = '';
+      renderAbacus(target);
+      renderStrip();
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      buildOptions(target).forEach(val => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = val;
+        btn.onclick = () => checkAnswer(val, btn, target);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(val, btn, target) {
+      if (locked) return;
+      locked = true;
+
+      const fb = document.getElementById('feedback');
+      const buttons = document.querySelectorAll('.opt-btn');
+      buttons.forEach(b => (b.disabled = true));
+
+      if (val === target) {
+        btn.classList.add('correct');
+        correctCount += 1;
+        fb.textContent = I18N[lang].ok;
+        fb.style.color = '#059669';
+        playNote(target, 0.32, false);
+      } else {
+        btn.classList.add('wrong');
+        buttons.forEach(b => {
+          if (Number(b.textContent) === target) b.classList.add('correct');
+        });
+        fb.textContent = I18N[lang].wrong + target;
+        fb.style.color = '#e11d48';
+      }
+
+      stepIndex += 1;
+      setTimeout(() => {
+        showStep();
+      }, 360);
+    }
+
+    function showFinish() {
+      clearSongTimers();
+      document.getElementById('playArea').style.display = 'none';
+      document.getElementById('finishPanel').classList.add('show');
+      document.getElementById('songNameBadge').textContent = lang === 'ar' ? currentSong.nameAr : currentSong.nameEn;
+      const total = currentSong ? currentSong.notes.length : 0;
+      document.getElementById('scoreBadge').textContent = `⭐ ${correctCount} / ${total}`;
+    }
+
+    function playFullSong() {
+      if (!currentSong) return;
+      clearSongTimers();
+      isPlayingSong = true;
+      const stopBtn = document.getElementById('stopBtn');
+      if (stopBtn) stopBtn.style.display = 'inline-block';
+
+      const notes = currentSong.notes;
+      const stepMs = 420;
+      notes.forEach((n, idx) => {
+        const id = setTimeout(() => {
+          if (!isPlayingSong) return;
+          playNote(n, 0.42, true);
+          renderAbacus(n);
+        }, idx * stepMs);
+        songTimers.push(id);
+      });
+
+      const endId = setTimeout(() => {
+        clearSongTimers();
+      }, notes.length * stepMs + 250);
+      songTimers.push(endId);
+    }
+
+    function selectSongByIndex(idxStr) {
+      const idx = Number(idxStr);
+      if (!Number.isInteger(idx) || !SONGS[idx]) return;
+      clearSongTimers();
+      currentSongIdx = idx;
+      currentSong = SONGS[idx];
+      stepIndex = 0;
+      correctCount = 0;
+      document.getElementById('finishPanel').classList.remove('show');
+      document.getElementById('playArea').style.display = 'block';
+      populateSongSelect();
+      showStep();
+    }
+    function startNewSong() {
+      clearSongTimers();
+      const picked = pickNextSong();
+      currentSongIdx = picked.idx;
+      currentSong = picked.song;
+      stepIndex = 0;
+      correctCount = 0;
+      document.getElementById('finishPanel').classList.remove('show');
+      document.getElementById('playArea').style.display = 'block';
+      document.getElementById('songTitlePill').textContent = I18N[lang].mysterySong;
+      populateSongSelect();
+      showStep();
+    }
+
+    function applyLang() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('brandTitle').textContent = t.brand;
+      document.getElementById('soundBtn').textContent = soundOn ? t.soundOn : t.soundOff;
+      document.getElementById('langBtn').textContent = t.langBtn;
+      document.getElementById('abacusHint').textContent = t.hint;
+      document.getElementById('tensLabel').textContent = t.tens;
+      document.getElementById('onesLabel').textContent = t.ones;
+      document.getElementById('speakNumBtn').textContent = t.speakNumBtn;
+      document.getElementById('newSongBtn').textContent = t.newSong;
+      document.getElementById('finishTitle').textContent = t.finishTitle;
+      document.getElementById('listenBtn').textContent = t.listenBtn;
+      const stopBtn = document.getElementById('stopBtn');
+      if (stopBtn) stopBtn.textContent = t.stopBtn;
+      document.getElementById('againBtn').textContent = t.againBtn;
+      if (currentSong) {
+        document.getElementById('songTitlePill').textContent = t.mysterySong;
+        document.getElementById('songNameBadge').textContent = lang === 'ar' ? currentSong.nameAr : currentSong.nameEn;
+        populateSongSelect();
+      }
+    }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      applyLang();
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      const btn = document.getElementById('soundBtn');
+      btn.classList.toggle('active', soundOn);
+      btn.textContent = soundOn ? I18N[lang].soundOn : I18N[lang].soundOff;
+    }
+
+    applyLang();
+    startNewSong();
+  </script>
+</body>
+</html>
